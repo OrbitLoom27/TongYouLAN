@@ -1,0 +1,25 @@
+同游联机 1.0  |  Windows 10 / 11 x64
+
+1. 双方打开同一份 EXE，允许管理员权限以创建 Wintun 虚拟网卡。房主点“创建新房间”，复制房间码并私发给朋友。朋友粘贴后点“加入房间”。请双方选择相同线路。
+2. 等成员列表出现对方。显示“直连”表示两台工具之间已建立 P2P 连接。“中继路径”仅表示发现了中继路由，请进游戏确认。线路连不上时，双方断开并切换到另一条线路，重新加入同一房间。
+3. 先连工具，再开游戏。房主在游戏里创建局域网房间，朋友搜索或输入游戏房主的虚拟 IP。游戏有单独端口时按游戏的要求填写。请保持游戏版本、模组一致。如防火墙拦截，只放行对应程序和所需网络，不要关闭整个防火墙。
+4. 搜不到房时可先退出游戏，双方断开联机，勾选“增强局域网搜房”，使用原码重连。此选项可能加载 WinDivert 驱动并转发其他应用的本机广播、组播。部分游戏或反作弊系统不兼容，请遵守游戏规则。
+5. 断开或关窗即可退出。房间码是入网凭证，工具不保存历史。退出不会废除旧码，换人请创建新房间。重新启动用旧码加入时，虚拟 IP 可能变化，请看当前列表。
+
+隐私与线路
+只把码交给可信的人。成员能访问彼此虚拟 IP 上防火墙允许的服务。工具不共享整个家庭网络，不配置默认网关、魔法 DNS、开机自启或路由器端口映射。使用 EasyTier 安全模式和第三方公共节点，节点及对端可见连接地址等元数据。公网服务、直连和延迟没有保证。
+标准线路  tcp://225284.xyz:11010  支持中继
+备用线路  tcp://dreamlife.indevs.in:11010  只协助直连
+公共节点仅用于正常联机，请勿用来大流量传输。
+
+组件
+需要 .NET Framework 4.8。首次连接时将组件缓存至 %ProgramFiles%\TongYouLAN-2.6.4。退出后可手动删除此目录，Windows 可能保留驱动。工具未使用商业代码签名。
+EasyTier v2.6.4，LGPL v3。原始程序及对应源码
+https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4
+https://github.com/EasyTier/EasyTier/tree/v2.6.4
+Wintun 0.14.1，WinDivert 2.2 及许可证随组件释放。
+https://www.wintun.net/
+https://github.com/basil00/WinDivert
+首次启动引擎需从 EasyTier 仓库获取 Packet.dll（Npcap 1.79，约 215 KB，备用源 jsDelivr）。下载失败可用浏览器下载以下文件，放在同游联机.exe 旁，工具会校验 SHA-256。无需运行额外安装程序。
+https://raw.githubusercontent.com/EasyTier/EasyTier/v2.6.4/easytier/third_party/x86_64/Packet.dll
+https://npcap.com/license/
